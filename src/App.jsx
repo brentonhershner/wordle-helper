@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useMemo, useState } from "react";
 import "./styles/styles.css";
 import { words } from "./lib/words.js";
 import unique from "just-unique";
@@ -8,7 +8,6 @@ const isValidInput = (input) => !!input.match(/^[a-zA-Z]*$/);
 const WordleHelper = () => {
   const WORD_DISPLAY_LIMIT = 500;
 
-  const [possible, setPossible] = useState(words);
   const [excluded, setExcluded] = useState("");
   const [misplaced, setMisplaced] = useState("");
   const [located, setLocated] = useState(Array(5).fill(""));
@@ -57,44 +56,39 @@ const WordleHelper = () => {
   };
 
   // TODO: replace these predicate filter functions with a class for better testing
-  const filterLocated = (word) => {
-    return located.every((letter, index) => {
-      return letter === "" || letter === word[index];
-    });
-  };
+  const possible = useMemo(() => {
+    const filterLocated = (word) => {
+      return located.every((letter, index) => {
+        return letter === "" || letter === word[index];
+      });
+    };
 
-  const filterExcluded = (word) => {
-    return !excluded
-      .split("")
-      .some((excludedLetter) => word.includes(excludedLetter));
-  };
+    const filterExcluded = (word) => {
+      return !excluded
+        .split("")
+        .some((excludedLetter) => word.includes(excludedLetter));
+    };
 
-  const filterMisplaced = (candidateWord) => {
-    return (
-      true !==
-      misplaced.split("").reduce((word, letter) => {
-        if (word === true) {
-          return true;
-        }
-        const index = word.indexOf(letter);
-        if (index === -1) {
-          return true;
-        }
-        return word.slice(0, index).concat(word.slice(index + 1));
-      }, candidateWord.split(""))
-    );
-  };
+    const filterMisplaced = (candidateWord) => {
+      return (
+        true !==
+        misplaced.split("").reduce((word, letter) => {
+          if (word === true) {
+            return true;
+          }
+          const index = word.indexOf(letter);
+          if (index === -1) {
+            return true;
+          }
+          return word.slice(0, index).concat(word.slice(index + 1));
+        }, candidateWord.split(""))
+      );
+    };
 
-  useEffect(() => {
-    if (!excluded) {
-      setPossible(words);
-    }
-    const updatedList = words
+    return words
       .filter(filterExcluded)
       .filter(filterMisplaced)
       .filter(filterLocated);
-
-    setPossible(updatedList);
   }, [excluded, located, misplaced]);
 
   return (

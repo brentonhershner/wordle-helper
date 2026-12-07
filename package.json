@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest"
+    "test": "vitest",
+    "lint": "eslint ."
   },
   "description": "A little app to help guessing words in Wordle",
   "repository": "https://github.com/brentonhershner/wordle-helper.git",
@@ -21,11 +22,14 @@
     "@rollup/rollup-linux-x64-gnu": "4.60.3"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^14.6.1",
     "@vitejs/plugin-react": "^4.7.0",
     "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
     "jsdom": "^25.0.0",
     "vite": "^6.4.6",
     "vitest": "^5.0.5"
